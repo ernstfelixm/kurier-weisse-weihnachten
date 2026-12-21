@@ -1,0 +1,895 @@
+{
+  "source": "GeoSphere Austria, SNOWGRID Klima v2.1",
+  "boundary_source": "BEV Verwaltungsgrenzen 1:50.000",
+  "boundary_date": "2025-10-01",
+  "license": "CC BY 4.0",
+  "grid_crs": "EPSG:3416",
+  "resolution_km": 1,
+  "threshold_cm": 1,
+  "christmas_days": [
+    24,
+    25,
+    26
+  ],
+  "first_year": 1961,
+  "last_year": 2025,
+  "year_count": 65,
+  "extent": {
+    "west": 108464.61983257369,
+    "south": 271419.097641255,
+    "east": 689385.1139276768,
+    "north": 574376.9368760581
+  },
+  "image_dimensions": {
+    "large": {
+      "width": 1400,
+      "height": 730
+    },
+    "thumbnail": {
+      "width": 440,
+      "height": 229
+    }
+  },
+  "colors": {
+    "annual": {
+      "0": "#38644b",
+      "1": "#8ba9a4",
+      "2": "#b5d3e2",
+      "3": "#e9f4fc",
+      "255": "#d7d7d7"
+    },
+    "frequency": [
+      "#38644b",
+      "#608879",
+      "#8ba9a4",
+      "#b5d3e2",
+      "#e9f4fc"
+    ],
+    "change_negative": [
+      "#8d3023",
+      "#b64b35",
+      "#d17c5e",
+      "#e8b6a1",
+      "#f4e3db"
+    ],
+    "change_neutral": "#f4f4f4",
+    "change_positive": [
+      "#dcecf3",
+      "#afd0e1",
+      "#75a8c2",
+      "#457e9e",
+      "#245572"
+    ],
+    "missing": "#d7d7d7",
+    "border": "#88979e"
+  },
+  "annual_maps": [
+    {
+      "year": 1961,
+      "image": "annual/1961.webp",
+      "thumbnail": "thumbnails/1961.webp",
+      "snowy_percentage": 96.82655370179964,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 3.173446298200365,
+      "days_1_percentage": 1.6417603838899804,
+      "days_2_percentage": 0.2787071952016166,
+      "days_3_percentage": 94.90608612270803
+    },
+    {
+      "year": 1962,
+      "image": "annual/1962.webp",
+      "thumbnail": "thumbnails/1962.webp",
+      "snowy_percentage": 99.99641145260728,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.003588547392710077,
+      "days_1_percentage": 0.0,
+      "days_2_percentage": 0.0011961823057229572,
+      "days_3_percentage": 99.99521527030154
+    },
+    {
+      "year": 1963,
+      "image": "annual/1963.webp",
+      "thumbnail": "thumbnails/1963.webp",
+      "snowy_percentage": 100.0,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0,
+      "days_1_percentage": 0.0,
+      "days_2_percentage": 0.04545899797246176,
+      "days_3_percentage": 99.95454100202754
+    },
+    {
+      "year": 1964,
+      "image": "annual/1964.webp",
+      "thumbnail": "thumbnails/1964.webp",
+      "snowy_percentage": 99.99999999999997,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0,
+      "days_1_percentage": 0.6161769694056755,
+      "days_2_percentage": 0.9788487649061657,
+      "days_3_percentage": 98.40497426568815
+    },
+    {
+      "year": 1965,
+      "image": "annual/1965.webp",
+      "thumbnail": "thumbnails/1965.webp",
+      "snowy_percentage": 82.40633038369738,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 17.59366961630261,
+      "days_1_percentage": 4.224925754152576,
+      "days_2_percentage": 5.7653619853460265,
+      "days_3_percentage": 72.41604264419877
+    },
+    {
+      "year": 1966,
+      "image": "annual/1966.webp",
+      "thumbnail": "thumbnails/1966.webp",
+      "snowy_percentage": 94.84016895722121,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 5.159831042778798,
+      "days_1_percentage": 8.539259384858669,
+      "days_2_percentage": 1.5401523892156177,
+      "days_3_percentage": 84.76075718314691
+    },
+    {
+      "year": 1967,
+      "image": "annual/1967.webp",
+      "thumbnail": "thumbnails/1967.webp",
+      "snowy_percentage": 67.79442693758149,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 32.205573062418495,
+      "days_1_percentage": 3.095561911257628,
+      "days_2_percentage": 3.357831832921216,
+      "days_3_percentage": 61.34103319340265
+    },
+    {
+      "year": 1968,
+      "image": "annual/1968.webp",
+      "thumbnail": "thumbnails/1968.webp",
+      "snowy_percentage": 99.03653007293109,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.9634699270689131,
+      "days_1_percentage": 0.7147308636499037,
+      "days_2_percentage": 13.345849687246103,
+      "days_3_percentage": 84.9759495220351
+    },
+    {
+      "year": 1969,
+      "image": "annual/1969.webp",
+      "thumbnail": "thumbnails/1969.webp",
+      "snowy_percentage": 100.0,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0,
+      "days_1_percentage": 0.0,
+      "days_2_percentage": 0.0,
+      "days_3_percentage": 100.0
+    },
+    {
+      "year": 1970,
+      "image": "annual/1970.webp",
+      "thumbnail": "thumbnails/1970.webp",
+      "snowy_percentage": 94.25905592885515,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 5.740944071144835,
+      "days_1_percentage": 1.2547734423171193,
+      "days_2_percentage": 0.723300391429725,
+      "days_3_percentage": 92.28098209510831
+    },
+    {
+      "year": 1971,
+      "image": "annual/1971.webp",
+      "thumbnail": "thumbnails/1971.webp",
+      "snowy_percentage": 52.32305868326797,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 47.676941316732005,
+      "days_1_percentage": 0.9384338817278305,
+      "days_2_percentage": 0.49765952281813225,
+      "days_3_percentage": 50.886965278722016
+    },
+    {
+      "year": 1972,
+      "image": "annual/1972.webp",
+      "thumbnail": "thumbnails/1972.webp",
+      "snowy_percentage": 55.721265932759955,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 44.27873406724002,
+      "days_1_percentage": 0.3696393926172734,
+      "days_2_percentage": 0.4466711767737456,
+      "days_3_percentage": 54.904955363368934
+    },
+    {
+      "year": 1973,
+      "image": "annual/1973.webp",
+      "thumbnail": "thumbnails/1973.webp",
+      "snowy_percentage": 72.91619007241854,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 27.083809927581452,
+      "days_1_percentage": 1.948591534790626,
+      "days_2_percentage": 0.9185637486950566,
+      "days_3_percentage": 70.04903478893286
+    },
+    {
+      "year": 1974,
+      "image": "annual/1974.webp",
+      "thumbnail": "thumbnails/1974.webp",
+      "snowy_percentage": 65.76657853447468,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 34.23342146552532,
+      "days_1_percentage": 6.835305215651114,
+      "days_2_percentage": 6.321428844347378,
+      "days_3_percentage": 52.609844474476176
+    },
+    {
+      "year": 1975,
+      "image": "annual/1975.webp",
+      "thumbnail": "thumbnails/1975.webp",
+      "snowy_percentage": 99.5388813040839,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.4611186959160814,
+      "days_1_percentage": 0.16747306239484194,
+      "days_2_percentage": 1.459167973488115,
+      "days_3_percentage": 97.91224026820095
+    },
+    {
+      "year": 1976,
+      "image": "annual/1976.webp",
+      "thumbnail": "thumbnails/1976.webp",
+      "snowy_percentage": 86.027376980571,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 13.972623019428982,
+      "days_1_percentage": 1.0862872331618973,
+      "days_2_percentage": 2.9015406375089663,
+      "days_3_percentage": 82.03954910990014
+    },
+    {
+      "year": 1977,
+      "image": "annual/1977.webp",
+      "thumbnail": "thumbnails/1977.webp",
+      "snowy_percentage": 91.25013729576938,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 8.7498627042306,
+      "days_1_percentage": 21.0477929131202,
+      "days_2_percentage": 6.577289228505656,
+      "days_3_percentage": 63.62505515414354
+    },
+    {
+      "year": 1978,
+      "image": "annual/1978.webp",
+      "thumbnail": "thumbnails/1978.webp",
+      "snowy_percentage": 96.39830448423969,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 3.6016955157602997,
+      "days_1_percentage": 5.04979840152346,
+      "days_2_percentage": 17.50201329065262,
+      "days_3_percentage": 73.84649279206361
+    },
+    {
+      "year": 1979,
+      "image": "annual/1979.webp",
+      "thumbnail": "thumbnails/1979.webp",
+      "snowy_percentage": 62.99523055949392,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 37.004769440506074,
+      "days_1_percentage": 2.666582064747808,
+      "days_2_percentage": 1.0114319018971059,
+      "days_3_percentage": 59.317216592849
+    },
+    {
+      "year": 1980,
+      "image": "annual/1980.webp",
+      "thumbnail": "thumbnails/1980.webp",
+      "snowy_percentage": 82.11765305549339,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 17.882346944506597,
+      "days_1_percentage": 3.4503058630313124,
+      "days_2_percentage": 1.0811390034180814,
+      "days_3_percentage": 77.58620818904399
+    },
+    {
+      "year": 1981,
+      "image": "annual/1981.webp",
+      "thumbnail": "thumbnails/1981.webp",
+      "snowy_percentage": 100.0,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0,
+      "days_1_percentage": 0.0,
+      "days_2_percentage": 0.0,
+      "days_3_percentage": 100.0
+    },
+    {
+      "year": 1982,
+      "image": "annual/1982.webp",
+      "thumbnail": "thumbnails/1982.webp",
+      "snowy_percentage": 99.61821379095281,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.38178620904717075,
+      "days_1_percentage": 1.9633499993917767,
+      "days_2_percentage": 5.306024157680088,
+      "days_3_percentage": 92.34883963388096
+    },
+    {
+      "year": 1983,
+      "image": "annual/1983.webp",
+      "thumbnail": "thumbnails/1983.webp",
+      "snowy_percentage": 65.9546283452059,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 34.045371654794096,
+      "days_1_percentage": 8.41416507485397,
+      "days_2_percentage": 4.411973472958623,
+      "days_3_percentage": 53.12848979739331
+    },
+    {
+      "year": 1984,
+      "image": "annual/1984.webp",
+      "thumbnail": "thumbnails/1984.webp",
+      "snowy_percentage": 97.36535469050231,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 2.6346453094976683,
+      "days_1_percentage": 11.384184328643409,
+      "days_2_percentage": 6.061394876701562,
+      "days_3_percentage": 79.91977548515734
+    },
+    {
+      "year": 1985,
+      "image": "annual/1985.webp",
+      "thumbnail": "thumbnails/1985.webp",
+      "snowy_percentage": 90.97859419286489,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 9.02140580713509,
+      "days_1_percentage": 18.174872126743015,
+      "days_2_percentage": 15.404935486792423,
+      "days_3_percentage": 57.39878657932947
+    },
+    {
+      "year": 1986,
+      "image": "annual/1986.webp",
+      "thumbnail": "thumbnails/1986.webp",
+      "snowy_percentage": 100.0,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0,
+      "days_1_percentage": 0.2618154070832047,
+      "days_2_percentage": 0.1254192721071452,
+      "days_3_percentage": 99.61276532080964
+    },
+    {
+      "year": 1987,
+      "image": "annual/1987.webp",
+      "thumbnail": "thumbnails/1987.webp",
+      "snowy_percentage": 44.84356240794752,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 55.15643759205246,
+      "days_1_percentage": 2.4697900089877356,
+      "days_2_percentage": 0.20043495694914928,
+      "days_3_percentage": 42.17333744201064
+    },
+    {
+      "year": 1988,
+      "image": "annual/1988.webp",
+      "thumbnail": "thumbnails/1988.webp",
+      "snowy_percentage": 62.93228316223455,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 37.06771683776544,
+      "days_1_percentage": 4.042754054535081,
+      "days_2_percentage": 1.9302224325194441,
+      "days_3_percentage": 56.959306675180024
+    },
+    {
+      "year": 1989,
+      "image": "annual/1989.webp",
+      "thumbnail": "thumbnails/1989.webp",
+      "snowy_percentage": 56.116246352475265,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 43.88375364752471,
+      "days_1_percentage": 3.3873221037197982,
+      "days_2_percentage": 0.9280659493994023,
+      "days_3_percentage": 51.800858299356065
+    },
+    {
+      "year": 1990,
+      "image": "annual/1990.webp",
+      "thumbnail": "thumbnails/1990.webp",
+      "snowy_percentage": 98.96546012876037,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 1.0345398712396232,
+      "days_1_percentage": 2.85484648161369,
+      "days_2_percentage": 0.1004736215455449,
+      "days_3_percentage": 96.01014002560113
+    },
+    {
+      "year": 1991,
+      "image": "annual/1991.webp",
+      "thumbnail": "thumbnails/1991.webp",
+      "snowy_percentage": 93.52499391816418,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 6.475006081835797,
+      "days_1_percentage": 8.237762257822936,
+      "days_2_percentage": 5.7763928350493146,
+      "days_3_percentage": 79.51083882529194
+    },
+    {
+      "year": 1992,
+      "image": "annual/1992.webp",
+      "thumbnail": "thumbnails/1992.webp",
+      "snowy_percentage": 87.29840150649075,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 12.701598493509241,
+      "days_1_percentage": 0.8473161172146436,
+      "days_2_percentage": 1.1067389498628186,
+      "days_3_percentage": 85.34434643941327
+    },
+    {
+      "year": 1993,
+      "image": "annual/1993.webp",
+      "thumbnail": "thumbnails/1993.webp",
+      "snowy_percentage": 98.03305312339072,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 1.9669468766092737,
+      "days_1_percentage": 16.286453056364934,
+      "days_2_percentage": 4.789241961421266,
+      "days_3_percentage": 76.95735810560453
+    },
+    {
+      "year": 1994,
+      "image": "annual/1994.webp",
+      "thumbnail": "thumbnails/1994.webp",
+      "snowy_percentage": 99.9976073623859,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.0023926376140767543,
+      "days_1_percentage": 0.0,
+      "days_2_percentage": 0.0,
+      "days_3_percentage": 99.9976073623859
+    },
+    {
+      "year": 1995,
+      "image": "annual/1995.webp",
+      "thumbnail": "thumbnails/1995.webp",
+      "snowy_percentage": 97.4447875057453,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 2.5552124942546794,
+      "days_1_percentage": 5.75351847467122,
+      "days_2_percentage": 2.556456599041965,
+      "days_3_percentage": 89.13481243203212
+    },
+    {
+      "year": 1996,
+      "image": "annual/1996.webp",
+      "thumbnail": "thumbnails/1996.webp",
+      "snowy_percentage": 99.95032145184288,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.04967854815710737,
+      "days_1_percentage": 0.00837433815086611,
+      "days_2_percentage": 0.21773156922757753,
+      "days_3_percentage": 99.72421554446443
+    },
+    {
+      "year": 1997,
+      "image": "annual/1997.webp",
+      "thumbnail": "thumbnails/1997.webp",
+      "snowy_percentage": 61.15329752856962,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 38.846702471430376,
+      "days_1_percentage": 11.06214952351554,
+      "days_2_percentage": 3.365871601123834,
+      "days_3_percentage": 46.72527640393024
+    },
+    {
+      "year": 1998,
+      "image": "annual/1998.webp",
+      "thumbnail": "thumbnails/1998.webp",
+      "snowy_percentage": 82.37149884370136,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 17.62850115629864,
+      "days_1_percentage": 1.1907422399568548,
+      "days_2_percentage": 1.298955127975388,
+      "days_3_percentage": 79.88180147576911
+    },
+    {
+      "year": 1999,
+      "image": "annual/1999.webp",
+      "thumbnail": "thumbnails/1999.webp",
+      "snowy_percentage": 99.66383837709677,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.3361616229032127,
+      "days_1_percentage": 1.6793393401634369,
+      "days_2_percentage": 2.7997372996140597,
+      "days_3_percentage": 95.18476173731928
+    },
+    {
+      "year": 2000,
+      "image": "annual/2000.webp",
+      "thumbnail": "thumbnails/2000.webp",
+      "snowy_percentage": 92.84028769117427,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 7.15971230882574,
+      "days_1_percentage": 7.584119602645188,
+      "days_2_percentage": 4.773378591119633,
+      "days_3_percentage": 80.48278949740944
+    },
+    {
+      "year": 2001,
+      "image": "annual/2001.webp",
+      "thumbnail": "thumbnails/2001.webp",
+      "snowy_percentage": 99.98684127247999,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 0.013158727519994442,
+      "days_1_percentage": 0.17942403582209154,
+      "days_2_percentage": 0.37677731595898245,
+      "days_3_percentage": 99.43063992069892
+    },
+    {
+      "year": 2002,
+      "image": "annual/2002.webp",
+      "thumbnail": "thumbnails/2002.webp",
+      "snowy_percentage": 85.14936051867711,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 14.850639481322897,
+      "days_1_percentage": 1.843319629931673,
+      "days_2_percentage": 1.003696188639069,
+      "days_3_percentage": 82.30234470010636
+    },
+    {
+      "year": 2003,
+      "image": "annual/2003.webp",
+      "thumbnail": "thumbnails/2003.webp",
+      "snowy_percentage": 71.29470888671054,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 28.705291113289462,
+      "days_1_percentage": 0.5245437375150113,
+      "days_2_percentage": 0.5132811579924081,
+      "days_3_percentage": 70.25688399120311
+    },
+    {
+      "year": 2004,
+      "image": "annual/2004.webp",
+      "thumbnail": "thumbnails/2004.webp",
+      "snowy_percentage": 59.13850872076415,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 40.86149127923584,
+      "days_1_percentage": 10.390247218495169,
+      "days_2_percentage": 5.56374379285894,
+      "days_3_percentage": 43.184517709410045
+    },
+    {
+      "year": 2005,
+      "image": "annual/2005.webp",
+      "thumbnail": "thumbnails/2005.webp",
+      "snowy_percentage": 91.32441330963351,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 8.675586690366481,
+      "days_1_percentage": 6.653697328863423,
+      "days_2_percentage": 0.5245358144004536,
+      "days_3_percentage": 84.14618016636963
+    },
+    {
+      "year": 2006,
+      "image": "annual/2006.webp",
+      "thumbnail": "thumbnails/2006.webp",
+      "snowy_percentage": 50.21350838676305,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 49.78649161323693,
+      "days_1_percentage": 1.4606356225251849,
+      "days_2_percentage": 0.9151843947537245,
+      "days_3_percentage": 47.83768836948414
+    },
+    {
+      "year": 2007,
+      "image": "annual/2007.webp",
+      "thumbnail": "thumbnails/2007.webp",
+      "snowy_percentage": 82.5484981369734,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 17.45150186302658,
+      "days_1_percentage": 0.7163737581123325,
+      "days_2_percentage": 0.5972580804223463,
+      "days_3_percentage": 81.23486629843872
+    },
+    {
+      "year": 2008,
+      "image": "annual/2008.webp",
+      "thumbnail": "thumbnails/2008.webp",
+      "snowy_percentage": 68.75766822559504,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 31.242331774404956,
+      "days_1_percentage": 1.7103726175871363,
+      "days_2_percentage": 6.137317504608142,
+      "days_3_percentage": 60.90997810339975
+    },
+    {
+      "year": 2009,
+      "image": "annual/2009.webp",
+      "thumbnail": "thumbnails/2009.webp",
+      "snowy_percentage": 58.21725068025883,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 41.78274931974117,
+      "days_1_percentage": 15.76488052082952,
+      "days_2_percentage": 0.6984427646670506,
+      "days_3_percentage": 41.75392739476226
+    },
+    {
+      "year": 2010,
+      "image": "annual/2010.webp",
+      "thumbnail": "thumbnails/2010.webp",
+      "snowy_percentage": 93.32871614169031,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 6.671283858309679,
+      "days_1_percentage": 2.054066645840276,
+      "days_2_percentage": 0.6817764263546663,
+      "days_3_percentage": 90.59287306949535
+    },
+    {
+      "year": 2011,
+      "image": "annual/2011.webp",
+      "thumbnail": "thumbnails/2011.webp",
+      "snowy_percentage": 59.650495963518956,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 40.34950403648104,
+      "days_1_percentage": 1.5852044002283672,
+      "days_2_percentage": 1.2766708374142355,
+      "days_3_percentage": 56.78862072587635
+    },
+    {
+      "year": 2012,
+      "image": "annual/2012.webp",
+      "thumbnail": "thumbnails/2012.webp",
+      "snowy_percentage": 83.45549123606735,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 16.544508763932647,
+      "days_1_percentage": 6.912631402636517,
+      "days_2_percentage": 6.431958542667774,
+      "days_3_percentage": 70.11090129076305
+    },
+    {
+      "year": 2013,
+      "image": "annual/2013.webp",
+      "thumbnail": "thumbnails/2013.webp",
+      "snowy_percentage": 42.465079229810776,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 57.53492077018921,
+      "days_1_percentage": 5.885247285070791,
+      "days_2_percentage": 3.2951437397691365,
+      "days_3_percentage": 33.28468820497084
+    },
+    {
+      "year": 2014,
+      "image": "annual/2014.webp",
+      "thumbnail": "thumbnails/2014.webp",
+      "snowy_percentage": 53.818667064387725,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 46.181332935612254,
+      "days_1_percentage": 23.821390811417274,
+      "days_2_percentage": 13.289222096792793,
+      "days_3_percentage": 16.708054156177663
+    },
+    {
+      "year": 2015,
+      "image": "annual/2015.webp",
+      "thumbnail": "thumbnails/2015.webp",
+      "snowy_percentage": 7.0874044025336795,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 92.91259559746631,
+      "days_1_percentage": 0.1336872998504439,
+      "days_2_percentage": 0.5251094697109709,
+      "days_3_percentage": 6.428607632972265
+    },
+    {
+      "year": 2016,
+      "image": "annual/2016.webp",
+      "thumbnail": "thumbnails/2016.webp",
+      "snowy_percentage": 52.85082149687494,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 47.149178503125036,
+      "days_1_percentage": 26.57335965742169,
+      "days_2_percentage": 9.734102721580628,
+      "days_3_percentage": 16.543359117872633
+    },
+    {
+      "year": 2017,
+      "image": "annual/2017.webp",
+      "thumbnail": "thumbnails/2017.webp",
+      "snowy_percentage": 58.85919303002667,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 41.14080696997331,
+      "days_1_percentage": 2.136974702429448,
+      "days_2_percentage": 0.7808571686319313,
+      "days_3_percentage": 55.941361158965286
+    },
+    {
+      "year": 2018,
+      "image": "annual/2018.webp",
+      "thumbnail": "thumbnails/2018.webp",
+      "snowy_percentage": 46.07403267050574,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 53.92596732949425,
+      "days_1_percentage": 1.1892514526076758,
+      "days_2_percentage": 0.4708236573160494,
+      "days_3_percentage": 44.413957560582006
+    },
+    {
+      "year": 2019,
+      "image": "annual/2019.webp",
+      "thumbnail": "thumbnails/2019.webp",
+      "snowy_percentage": 46.01094709266972,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 53.98905290733026,
+      "days_1_percentage": 2.5605926013281435,
+      "days_2_percentage": 3.1813624145812667,
+      "days_3_percentage": 40.26899207676031
+    },
+    {
+      "year": 2020,
+      "image": "annual/2020.webp",
+      "thumbnail": "thumbnails/2020.webp",
+      "snowy_percentage": 57.699960506633644,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 42.30003949336635,
+      "days_1_percentage": 1.0451813561791004,
+      "days_2_percentage": 8.56319706651496,
+      "days_3_percentage": 48.091582083939585
+    },
+    {
+      "year": 2021,
+      "image": "annual/2021.webp",
+      "thumbnail": "thumbnails/2021.webp",
+      "snowy_percentage": 70.00830086068547,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 29.99169913931452,
+      "days_1_percentage": 1.783423174623303,
+      "days_2_percentage": 1.6012258568228206,
+      "days_3_percentage": 66.62365182923934
+    },
+    {
+      "year": 2022,
+      "image": "annual/2022.webp",
+      "thumbnail": "thumbnails/2022.webp",
+      "snowy_percentage": 47.406584082945876,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 52.59341591705411,
+      "days_1_percentage": 3.371857748327267,
+      "days_2_percentage": 1.7191503677309932,
+      "days_3_percentage": 42.31557596688762
+    },
+    {
+      "year": 2023,
+      "image": "annual/2023.webp",
+      "thumbnail": "thumbnails/2023.webp",
+      "snowy_percentage": 55.375617541222866,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 44.62438245877711,
+      "days_1_percentage": 3.304675607515391,
+      "days_2_percentage": 2.197634924873912,
+      "days_3_percentage": 49.873307008833564
+    },
+    {
+      "year": 2024,
+      "image": "annual/2024.webp",
+      "thumbnail": "thumbnails/2024.webp",
+      "snowy_percentage": 56.20792138580738,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 43.79207861419261,
+      "days_1_percentage": 0.17754046549130204,
+      "days_2_percentage": 0.7955635416816789,
+      "days_3_percentage": 55.234817378634396
+    },
+    {
+      "year": 2025,
+      "image": "annual/2025.webp",
+      "thumbnail": "thumbnails/2025.webp",
+      "snowy_percentage": 73.7992794522661,
+      "coverage_percentage": 99.66350909722166,
+      "days_0_percentage": 26.20072054773388,
+      "days_1_percentage": 0.5038598198942073,
+      "days_2_percentage": 2.2642979701240082,
+      "days_3_percentage": 71.03112166224788
+    }
+  ],
+  "climate_maps": {
+    "frequency_1961_1990": "climate/frequency_1961_1990.webp",
+    "frequency_1991_2020": "climate/frequency_1991_2020.webp",
+    "change": "climate/change_1991_2020.webp"
+  },
+  "frequency_scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "unit": "percent"
+  },
+  "change_scale": {
+    "class_boundaries_pp": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "outer_classes_open_ended": true,
+    "unit": "percentage_points",
+    "zero_separate": true,
+    "negative_means": "less frequent",
+    "positive_means": "more frequent"
+  },
+  "change_statistics": {
+    "minimum_change_pp": -43.333335876464844,
+    "maximum_change_pp": 10.0,
+    "area_weighted_mean_change_pp": -11.225961606125999,
+    "unchanged_area_percentage": 9.148203598268562,
+    "distribution": [
+      {
+        "direction": "decrease",
+        "minimum_pp": 0,
+        "maximum_pp": 10,
+        "area_km2": 29254.37979740939,
+        "area_percentage": 34.974828068130314
+      },
+      {
+        "direction": "decrease",
+        "minimum_pp": 10,
+        "maximum_pp": 20,
+        "area_km2": 28676.463839525328,
+        "area_percentage": 34.28390549842286
+      },
+      {
+        "direction": "decrease",
+        "minimum_pp": 20,
+        "maximum_pp": 30,
+        "area_km2": 14595.20680056435,
+        "area_percentage": 17.44917690969981
+      },
+      {
+        "direction": "decrease",
+        "minimum_pp": 30,
+        "maximum_pp": 40,
+        "area_km2": 2864.9228954941423,
+        "area_percentage": 3.425134506089611
+      },
+      {
+        "direction": "decrease",
+        "minimum_pp": 40,
+        "maximum_pp": null,
+        "area_km2": 227.27871307395063,
+        "area_percentage": 0.2717211565705887
+      },
+      {
+        "direction": "increase",
+        "minimum_pp": 0,
+        "maximum_pp": 10,
+        "area_km2": 372.91376205223816,
+        "area_percentage": 0.44583391623197804
+      },
+      {
+        "direction": "increase",
+        "minimum_pp": 10,
+        "maximum_pp": 20,
+        "area_km2": 1.000673322417965,
+        "area_percentage": 0.0011963465862650873
+      },
+      {
+        "direction": "increase",
+        "minimum_pp": 20,
+        "maximum_pp": 30,
+        "area_km2": 0.0,
+        "area_percentage": 0.0
+      },
+      {
+        "direction": "increase",
+        "minimum_pp": 30,
+        "maximum_pp": 40,
+        "area_km2": 0.0,
+        "area_percentage": 0.0
+      },
+      {
+        "direction": "increase",
+        "minimum_pp": 40,
+        "maximum_pp": null,
+        "area_km2": 0.0,
+        "area_percentage": 0.0
+      }
+    ]
+  },
+  "spatial_change": {
+    "comparable_area_km2": 83644.09895145847,
+    "comparable_area_percentage": 99.66350909722166,
+    "decrease_area_km2": 75618.25204606715,
+    "increase_area_km2": 373.91443537465614,
+    "unchanged_area_km2": 7651.93247001664,
+    "decrease_percentage": 90.40476613891317,
+    "increase_percentage": 0.4470302628182431,
+    "unchanged_percentage": 9.148203598268562
+  }
+}

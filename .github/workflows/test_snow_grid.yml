@@ -1,0 +1,60 @@
+name: Test Snowgrid raster data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-grid:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install \
+            requests \
+            numpy \
+            xarray \
+            netCDF4
+
+      - name: Test Snowgrid raster API
+        run: |
+          set -o pipefail
+          python -u scripts/test_snow_grid.py \
+            2>&1 | tee grid_test_log.txt
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snowgrid-raster-test
+          path: |
+            grid_test/
+            grid_test_log.txt
+          retention-days: 7
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          echo '## Snowgrid raster test' >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f grid_test_log.txt ]; then
+            tail -n 250 grid_test_log.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No test log available.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

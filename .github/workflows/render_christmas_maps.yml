@@ -1,0 +1,262 @@
+name: Render Austrian Christmas snow maps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-christmas-maps
+  cancel-in-progress: false
+
+jobs:
+  render-maps:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 45
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      MPLBACKEND: Agg
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install \
+            numpy \
+            geopandas \
+            shapely \
+            pyproj \
+            pyogrio \
+            pillow \
+            matplotlib
+
+      - name: Verify input data
+        run: |
+          test -s docs/data/snow_grid/austria_boundary.gpkg
+          test -s docs/data/snow_grid/grid_weights.npz
+          test -s docs/data/snow_grid/christmas_classes.npz
+          test -s docs/data/snow_grid/christmas_frequency.npz
+          test -s docs/data/snow_grid/national_area.json
+          test -s docs/data/snow_grid/reference_periods.json
+
+          echo "All map input files are available."
+
+      - name: Verify WebP support
+        run: |
+          python - <<'PY'
+
+          from PIL import features
+
+          assert features.check("webp"), \
+              "WebP support is not available."
+
+          print("WebP support verified.")
+
+          PY
+
+      - name: Render Christmas maps
+        run: |
+          set -o pipefail
+
+          python -u scripts/render_christmas_maps.py \
+            2>&1 | tee christmas_maps_log.txt
+
+      - name: Validate map manifest
+        run: |
+          python - <<'PY'
+
+          import json
+          from pathlib import Path
+
+          from PIL import Image
+
+          root = Path("docs/data/snow_grid/maps")
+
+          manifest = json.loads(
+              (root / "manifest.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          annual = manifest["annual_maps"]
+
+          assert len(annual) == 65
+
+          assert [
+              item["year"]
+              for item in annual
+          ] == list(range(1961, 2026))
+
+          for item in annual:
+
+              for key in ["image", "thumbnail"]:
+
+                  path = root / item[key]
+
+                  assert path.is_file(), \
+                      f"Missing map: {path}"
+
+                  assert path.stat().st_size > 0
+
+                  with Image.open(path) as image:
+
+                      assert image.format == "WEBP"
+
+                      assert image.mode == "RGBA"
+
+              percentages = [
+                  item[f"days_{i}_percentage"]
+                  for i in range(4)
+              ]
+
+              assert abs(
+                  sum(percentages) - 100
+              ) < 0.00001
+
+              assert abs(
+                  sum(percentages[1:])
+                  - item["snowy_percentage"]
+              ) < 0.00001
+
+          for filename in manifest["climate_maps"].values():
+
+              path = root / filename
+
+              assert path.is_file(), \
+                  f"Missing climate map: {path}"
+
+              with Image.open(path) as image:
+
+                  assert image.format == "WEBP"
+
+                  assert image.mode == "RGBA"
+
+          images = list(root.rglob("*.webp"))
+
+          assert len(images) == 133, \
+              f"Unexpected image count: {len(images)}"
+
+          print("65 annual maps verified.")
+          print("65 thumbnail maps verified.")
+          print("3 climate maps verified.")
+          print("All 133 map images verified.")
+          print("Map manifest verified.")
+
+          PY
+
+      - name: Report output file sizes
+        run: |
+          python - <<'PY'
+
+          from pathlib import Path
+
+          root = Path("docs/data/snow_grid/maps")
+
+          total = 0
+
+          for folder in [
+              "annual",
+              "thumbnails",
+              "climate"
+          ]:
+
+              files = list(
+                  (root / folder).glob("*.webp")
+              )
+
+              size = sum(
+                  path.stat().st_size
+                  for path in files
+              )
+
+              total += size
+
+              print(
+                  f"{folder}: "
+                  f"{len(files)} images, "
+                  f"{size / 1024 / 1024:.3f} MiB"
+              )
+
+              for path in files:
+
+                  if path.stat().st_size >= 95 * 1024 * 1024:
+
+                      raise RuntimeError(
+                          f"File too large: {path}"
+                      )
+
+          print(
+              f"Total image size: "
+              f"{total / 1024 / 1024:.3f} MiB"
+          )
+
+          PY
+
+      - name: Upload map results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: austrian-christmas-snow-maps
+          path: |
+            docs/data/snow_grid/maps/
+            christmas_maps_log.txt
+          retention-days: 14
+
+      - name: Commit Christmas maps
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/data/snow_grid/maps/
+
+          if git diff --cached --quiet; then
+
+            echo "No changes to commit."
+
+          else
+
+            git commit -m "Render historical Austrian Christmas snow maps"
+            git pull --rebase
+            git push
+
+          fi
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          echo '## Austrian Christmas snow maps' >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '- Source: GeoSphere Austria SNOWGRID Klima v2.1' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Boundary: BEV administrative boundaries 2025-10-01' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Historical period: 1961–2025' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Grid resolution: 1 km' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Projection: EPSG:3416' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Image format: lossless WebP' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Transparent background' >> "$GITHUB_STEP_SUMMARY"
+          echo '- 65 large annual maps' >> "$GITHUB_STEP_SUMMARY"
+          echo '- 65 annual thumbnails' >> "$GITHUB_STEP_SUMMARY"
+          echo '- 3 climate comparison maps' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Processing results' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f christmas_maps_log.txt ]; then
+            tail -n 250 christmas_maps_log.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No processing log available.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

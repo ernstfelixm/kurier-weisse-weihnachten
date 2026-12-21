@@ -444,7 +444,7 @@ def build_place(place, history):
     )
 
     recent = period_statistics(
-        yearly, 1996, 2025
+        yearly, 1991, 2020
     )
 
     return {
@@ -466,11 +466,11 @@ def build_place(place, history):
             if snowy_years else None
         ),
         "period_1961_1990": old,
-        "period_1996_2025": recent,
+        "period_1991_2020": recent,
         "change_percentage_points": (
             round(
-                recent["percentage"]
-                - old["percentage"], 1
+                100 * recent["snowy_years"] / recent["valid_years"]
+                - 100 * old["snowy_years"] / old["valid_years"], 1
             )
             if old["percentage"] is not None
             and recent["percentage"] is not None
@@ -567,6 +567,7 @@ def main():
         "resolution_km": 1,
         "threshold_cm": THRESHOLD_CM,
         "years": YEARS,
+        "reference_periods": [[1961, 1990], [1991, 2020]],
         "christmas_days": [24, 25, 26],
         "mode": args.mode,
         "count": len(records),

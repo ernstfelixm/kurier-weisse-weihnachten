@@ -1,0 +1,36 @@
+{
+  "source": "GeoSphere Austria SNOWGRID Klima v2.1",
+  "boundary_source": "BEV Verwaltungsgrenzen 1:50.000",
+  "boundary_date": "2025-10-01",
+  "license": "CC BY 4.0",
+  "grid_crs": "EPSG:3416",
+  "area_crs": "EPSG:3035",
+  "resolution_m": 1000,
+  "width": 584,
+  "height": 329,
+  "x_min": 112500.0,
+  "x_max": 695500.0,
+  "y_min": 258500.0,
+  "y_max": 586500.0,
+  "y_order": "south_to_north",
+  "bbox": "46.15661379652522,9.386722653137136,49.18202316439182,17.389375741207555",
+  "boundary_area_km2": 83926.50400319736,
+  "reference_year": 2025,
+  "reference_dates": [
+    "2025-12-24",
+    "2025-12-25",
+    "2025-12-26"
+  ],
+  "coverage": {
+    "total_area_km2": 83926.5040024466,
+    "covered_area_km2": 83644.09895145847,
+    "uncovered_area_km2": 282.4050509881353,
+    "coverage_percentage": 99.66350909722166,
+    "austrian_cells": 85395,
+    "covered_cells": 83888,
+    "uncovered_cells": 1507,
+    "valid_cells_outside_austria": 0
+  },
+  "area_method": "Grid cells intersected with official Austrian boundary. Areas calculated in EPSG:3035.",
+  "missing_data_method": "Missing snow values are excluded from valid area and reported separately."
+}

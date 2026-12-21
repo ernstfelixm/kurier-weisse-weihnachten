@@ -21,16 +21,20 @@ SOURCE_URL = (
     "VGD_Oesterreich_gen_50_20251001.zip"
 )
 
-SOURCE_NAME = (
-    "BEV Verwaltungsgrenzen 1:50.000"
-)
+SOURCE_NAME = "BEV Verwaltungsgrenzen 1:50.000"
 
 SOURCE_DATE = "2025-10-01"
+
+SOURCE_SHAPEFILE = "VGD_50_generalisiert.shp"
 
 GRID_CRS = "EPSG:3416"
 
 AREA_CRS = "EPSG:3035"
 
+
+# =============================================
+# 1. AMTLICHE VERWALTUNGSGRENZEN HERUNTERLADEN
+# =============================================
 
 def download_boundaries():
 
@@ -86,6 +90,10 @@ def download_boundaries():
     return path
 
 
+# =============================================
+# 2. ZIP-DATEI ENTPACKEN
+# =============================================
+
 def extract_boundaries(path):
 
     target = CACHE / "extracted"
@@ -134,182 +142,292 @@ def extract_boundaries(path):
     return files
 
 
-def select_boundary_files(files):
+# =============================================
+# 3. TATSÄCHLICHE BEV-SHAPEFILE AUSWÄHLEN
+# =============================================
 
-    # Bevorzugt die Staatsgrenze.
-    # Alternativ werden die Bundesländer
-    # zu einer Staatsfläche vereinigt.
+def select_boundary_file(files):
 
-    national = []
-    regional = []
+    matches = [
+        path
+        for path in files
+        if path.name.casefold()
+        == SOURCE_SHAPEFILE.casefold()
+    ]
 
-    for path in files:
+    if len(matches) != 1:
 
-        name = path.stem.lower()
-
-        if (
-            "staatsgrenze" in name
-            or "staatsgebiet" in name
-            or "staat_" in name
-            or name == "staat"
-        ):
-
-            national.append(path)
-
-        elif (
-            "bundesland" in name
-            or "bundeslaender" in name
-            or "bundesländer" in name
-            or "bl_" in name
-            or name == "bl"
-        ):
-
-            regional.append(path)
-
-    if national:
-
-        print(
-            "\nStaatsgrenze gefunden:"
+        raise RuntimeError(
+            "Erwartete BEV-Shapefile "
+            "nicht eindeutig gefunden: "
+            + SOURCE_SHAPEFILE
         )
 
-        return national
+    selected = matches[0]
 
-    if regional:
+    print("\n=== SELECTED SHAPEFILE ===")
 
-        print(
-            "\nBundesländer werden vereinigt:"
+    print(selected.name)
+
+    return selected
+
+
+# =============================================
+# 4. NUR POLYGONFLÄCHEN ÜBERNEHMEN
+# =============================================
+
+def polygon_parts(geometry):
+
+    if geometry is None:
+
+        return []
+
+    if geometry.is_empty:
+
+        return []
+
+    if geometry.geom_type == "Polygon":
+
+        return [geometry]
+
+    if geometry.geom_type in (
+        "MultiPolygon",
+        "GeometryCollection",
+    ):
+
+        result = []
+
+        for part in geometry.geoms:
+
+            result.extend(
+                polygon_parts(part)
+            )
+
+        return result
+
+    return []
+
+
+# =============================================
+# 5. KATASTRALGEMEINDEN EINLESEN
+# =============================================
+
+def load_boundary_file(path):
+
+    print("\n=== SOURCE DATA ===")
+
+    frame = gpd.read_file(path)
+
+    if frame.empty:
+
+        raise RuntimeError(
+            "Die BEV-Shapefile ist leer."
         )
 
-        return regional
+    if frame.crs is None:
 
-    # Fallback: passende Polygon-Layer
-    # anhand ihrer Flächensumme erkennen.
-
-    candidates = []
-
-    for path in files:
-
-        try:
-
-            frame = gpd.read_file(path)
-
-            if frame.empty or frame.crs is None:
-
-                continue
-
-            if not frame.geometry.geom_type.isin(
-                ["Polygon", "MultiPolygon"]
-            ).all():
-
-                continue
-
-            if len(frame) > 10:
-
-                continue
-
-            area_frame = frame.to_crs(
-                AREA_CRS
-            )
-
-            area = float(
-                area_frame.geometry.area.sum()
-                / 1_000_000
-            )
-
-            if 83000 <= area <= 85000:
-
-                candidates.append(
-                    (abs(area - 83879), path)
-                )
-
-        except Exception as error:
-
-            print(
-                f"Layer übersprungen: "
-                f"{path.name}: {error}"
-            )
-
-    if candidates:
-
-        candidates.sort(
-            key=lambda item: item[0]
+        raise RuntimeError(
+            "Koordinatensystem fehlt."
         )
 
-        return [
-            candidates[0][1]
-        ]
-
-    raise RuntimeError(
-        "Keine geeignete Staatsgrenze gefunden. "
-        "Bitte Shapefile-Liste prüfen."
+    print(
+        "Features:",
+        len(frame),
     )
 
+    print(
+        "Original CRS:",
+        frame.crs,
+    )
 
-def build_boundary(files):
+    print(
+        "Columns:",
+        frame.columns.tolist(),
+    )
+
+    print(
+        "Geometry types:",
+        frame.geometry.geom_type
+        .value_counts()
+        .to_dict(),
+    )
+
+    # Spaltennamen unabhängig von
+    # Groß- und Kleinschreibung erkennen.
+
+    columns = {
+        str(column).upper(): column
+        for column in frame.columns
+    }
+
+    # Staatszuordnung prüfen.
+
+    if "ST" in columns:
+
+        state_column = columns["ST"]
+
+        names = (
+            frame[state_column]
+            .astype(str)
+            .str.strip()
+            .str.casefold()
+        )
+
+        print(
+            "States:",
+            frame[state_column]
+            .value_counts()
+            .to_dict(),
+        )
+
+        austria = names.isin([
+            "österreich",
+            "oesterreich",
+            "austria",
+        ])
+
+        if austria.any():
+
+            frame = frame.loc[
+                austria
+            ].copy()
+
+        else:
+
+            raise RuntimeError(
+                "Österreich konnte im Feld ST "
+                "nicht identifiziert werden."
+            )
+
+    if "BL" in columns:
+
+        print(
+            "Federal states:",
+            frame[columns["BL"]]
+            .value_counts()
+            .to_dict(),
+        )
+
+        federal_states = (
+            frame[columns["BL"]]
+            .dropna()
+            .astype(str)
+            .str.strip()
+            .replace("", None)
+            .dropna()
+            .nunique()
+        )
+
+        if federal_states != 9:
+
+            raise RuntimeError(
+                "Nicht alle neun Bundesländer "
+                "sind vorhanden."
+            )
+
+    if "KG_NR" in columns:
+
+        print(
+            "Cadastral municipalities:",
+            frame[columns["KG_NR"]]
+            .nunique(),
+        )
+
+    if "GKZ" in columns:
+
+        print(
+            "Municipality codes:",
+            frame[columns["GKZ"]]
+            .nunique(),
+        )
+
+    print(
+        "Selected features:",
+        len(frame),
+    )
+
+    return frame
+
+
+# =============================================
+# 6. STAATSGRENZE AUS TEILFLÄCHEN ERZEUGEN
+# =============================================
+
+def build_boundary(frame):
+
+    print("\n=== BUILD AUSTRIA BOUNDARY ===")
+
+    source_count = len(frame)
+
+    # Zunächst gültige Polygongeometrien
+    # im ursprünglichen CRS herstellen.
 
     geometries = []
 
-    used_files = []
+    invalid_count = 0
 
-    for path in files:
+    for geometry in frame.geometry:
 
-        print(
-            "\nVerarbeite:",
-            path.name,
-        )
+        if geometry is None:
 
-        frame = gpd.read_file(path)
+            continue
 
-        print(
-            "Features:",
-            len(frame),
-        )
+        if geometry.is_empty:
 
-        print(
-            "Original-CRS:",
-            frame.crs,
-        )
+            continue
 
-        if frame.crs is None:
+        if not geometry.is_valid:
 
-            raise RuntimeError(
-                f"Koordinatensystem fehlt: "
-                f"{path.name}"
-            )
-
-        frame = frame.to_crs(
-            GRID_CRS
-        )
-
-        for geometry in frame.geometry:
-
-            if (
-                geometry is None
-                or geometry.is_empty
-            ):
-
-                continue
+            invalid_count += 1
 
             geometry = make_valid(
                 geometry
             )
 
-            geometries.append(
-                geometry
-            )
-
-        used_files.append(
-            path.name
+        geometries.extend(
+            polygon_parts(geometry)
         )
 
     if not geometries:
 
         raise RuntimeError(
-            "Keine gültigen Geometrien."
+            "Keine gültigen Polygonflächen."
         )
 
+    print(
+        "Invalid source geometries repaired:",
+        invalid_count,
+    )
+
+    print(
+        "Polygon parts:",
+        len(geometries),
+    )
+
+    print(
+        "Merging all cadastral areas..."
+    )
+
+    boundary = unary_union(
+        geometries
+    )
+
     boundary = make_valid(
-        unary_union(geometries)
+        boundary
+    )
+
+    parts = polygon_parts(
+        boundary
+    )
+
+    if not parts:
+
+        raise RuntimeError(
+            "Keine Staatsfläche nach Vereinigung."
+        )
+
+    boundary = unary_union(
+        parts
     )
 
     if boundary.geom_type not in (
@@ -323,15 +441,60 @@ def build_boundary(files):
         )
 
     result = gpd.GeoDataFrame(
+
         {
             "name": ["Österreich"],
         },
+
         geometry=[boundary],
-        crs=GRID_CRS,
+
+        crs=frame.crs,
+
     )
 
-    return result, used_files
+    # Erst nach der Vereinigung in das
+    # SNOWGRID-Koordinatensystem umwandeln.
 
+    result = result.to_crs(
+        GRID_CRS
+    )
+
+    geometry = make_valid(
+        result.geometry.iloc[0]
+    )
+
+    geometry = unary_union(
+        polygon_parts(geometry)
+    )
+
+    result = gpd.GeoDataFrame(
+
+        {
+            "name": ["Österreich"],
+        },
+
+        geometry=[geometry],
+
+        crs=GRID_CRS,
+
+    )
+
+    print(
+        "Merged source features:",
+        source_count,
+    )
+
+    print(
+        "Result geometry type:",
+        geometry.geom_type,
+    )
+
+    return result, source_count
+
+
+# =============================================
+# 7. STAATSGRENZE VALIDIEREN
+# =============================================
 
 def validate_boundary(frame):
 
@@ -354,16 +517,34 @@ def validate_boundary(frame):
         frame.crs,
     )
 
-    print(
-        "Bounds EPSG:3416:",
-        frame.total_bounds.tolist(),
-    )
+    if geometry.is_empty:
+
+        raise RuntimeError(
+            "Staatsgrenze ist leer."
+        )
 
     if not geometry.is_valid:
 
         raise RuntimeError(
             "Ungültige Staatsgrenze."
         )
+
+    if geometry.geom_type not in (
+        "Polygon",
+        "MultiPolygon",
+    ):
+
+        raise RuntimeError(
+            "Staatsgrenze ist keine Polygonfläche."
+        )
+
+    print(
+        "Bounds EPSG:3416:",
+        frame.total_bounds.tolist(),
+    )
+
+    # Flächenberechnung in einer
+    # flächentreuen Projektion.
 
     equal_area = frame.to_crs(
         AREA_CRS
@@ -378,6 +559,8 @@ def validate_boundary(frame):
         "Area in km²:",
         round(area_km2, 3),
     )
+
+    # Plausibilitätsprüfung.
 
     if not 83000 <= area_km2 <= 85000:
 
@@ -402,28 +585,46 @@ def validate_boundary(frame):
     west, south, east, north = bounds
 
     if not (
+
         9.0 < west < 10.0
+
         and 46.0 < south < 46.5
+
         and 17.0 < east < 18.0
+
         and 48.5 < north < 50.0
+
     ):
 
         raise RuntimeError(
             "Unplausible geografische Grenzen."
         )
 
+    print(
+        "Boundary validation successful."
+    )
+
     return area_km2
 
 
-def save_boundary(frame, area_km2, used_files):
+# =============================================
+# 8. DATEIEN SPEICHERN
+# =============================================
+
+def save_boundary(
+    frame,
+    area_km2,
+    source_file,
+    source_count,
+):
 
     OUTPUT.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    # GeoPackage für die spätere
-    # Verarbeitung im SNOWGRID-Koordinatensystem.
+    # GeoPackage:
+    # Für die spätere Rasterverarbeitung.
 
     gpkg = (
         OUTPUT / "austria_boundary.gpkg"
@@ -434,14 +635,19 @@ def save_boundary(frame, area_km2, used_files):
         gpkg.unlink()
 
     frame.to_file(
+
         gpkg,
+
         layer="austria",
+
         driver="GPKG",
+
         index=False,
+
     )
 
-    # GeoJSON in geografischen Koordinaten
-    # für spätere Web-Anwendungen.
+    # GeoJSON:
+    # Für spätere Web-Anwendungen.
 
     geojson = (
         OUTPUT / "austria_boundary.geojson"
@@ -451,11 +657,21 @@ def save_boundary(frame, area_km2, used_files):
         "EPSG:4326"
     )
 
+    if geojson.exists():
+
+        geojson.unlink()
+
     geographic.to_file(
+
         geojson,
+
         driver="GeoJSON",
+
         index=False,
+
     )
+
+    # Quellen und Methodik dokumentieren.
 
     metadata = {
 
@@ -485,7 +701,18 @@ def save_boundary(frame, area_km2, used_files):
             6,
         ),
 
-        "source_files": used_files,
+        "source_files": [
+            source_file.name,
+        ],
+
+        "source_feature_count": (
+            source_count
+        ),
+
+        "boundary_method": (
+            "Union of official Austrian "
+            "cadastral municipality polygons"
+        ),
 
         "bounds_grid_crs": (
             frame.total_bounds.tolist()
@@ -502,28 +729,49 @@ def save_boundary(frame, area_km2, used_files):
     )
 
     metadata_path.write_text(
+
         json.dumps(
+
             metadata,
+
             ensure_ascii=False,
+
             indent=2,
+
+            allow_nan=False,
+
         ),
+
         encoding="utf-8",
+
     )
 
     print("\n=== OUTPUT ===")
 
     for path in [
+
         gpkg,
+
         geojson,
+
         metadata_path,
+
     ]:
 
         print(
+
             path.relative_to(ROOT),
+
             path.stat().st_size,
+
             "Bytes",
+
         )
 
+
+# =============================================
+# 9. HAUPTPROGRAMM
+# =============================================
 
 def main():
 
@@ -533,18 +781,16 @@ def main():
         archive
     )
 
-    selected = select_boundary_files(
+    selected = select_boundary_file(
         files
     )
 
-    print("\n=== SELECTED FILES ===")
-
-    for file in selected:
-
-        print(file.name)
-
-    boundary, used_files = build_boundary(
+    frame = load_boundary_file(
         selected
+    )
+
+    boundary, source_count = build_boundary(
+        frame
     )
 
     area_km2 = validate_boundary(
@@ -552,9 +798,15 @@ def main():
     )
 
     save_boundary(
+
         boundary,
+
         area_km2,
-        used_files,
+
+        selected,
+
+        source_count,
+
     )
 
     print(

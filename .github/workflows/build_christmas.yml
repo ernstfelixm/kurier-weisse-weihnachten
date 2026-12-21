@@ -1,0 +1,95 @@
+name: Build white Christmas data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Testlauf oder ganz Österreich"
+        required: true
+        default: "test"
+        type: choice
+        options:
+          - test
+          - full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-christmas
+  cancel-in-progress: false
+
+jobs:
+  build-christmas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      BUILD_MODE: ${{ inputs.mode }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install requests
+
+      - name: Check municipality data
+        run: |
+          test -f docs/data/municipalities.json
+          echo "Municipality data found."
+
+      - name: Restore snow data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .christmas_cache
+          key: christmas-v1-${{ inputs.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            christmas-v1-${{ inputs.mode }}-
+
+      - name: Build Christmas data
+        run: |
+          python scripts/build_christmas.py \
+            --mode "$BUILD_MODE"
+
+      - name: Save snow data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .christmas_cache
+          key: christmas-v1-${{ inputs.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Commit Christmas data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "$BUILD_MODE" = "test" ]; then
+            git add docs/data/christmas_test/
+          else
+            git add docs/data/christmas/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Build Christmas snow data ($BUILD_MODE)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Write workflow summary
+        run: |
+          echo "## White Christmas data" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Mode: $BUILD_MODE" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Period: 1961–2025" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Christmas days: December 24–26" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Snow threshold: 1 cm" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Source: GeoSphere Austria SNOWGRID Klima v2.1" >> "$GITHUB_STEP_SUMMARY"

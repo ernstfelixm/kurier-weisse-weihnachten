@@ -1,0 +1,118 @@
+name: Prepare Austria boundary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prepare-austria-boundary
+  cancel-in-progress: false
+
+jobs:
+  prepare-boundary:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install \
+            requests \
+            geopandas \
+            shapely \
+            pyproj \
+            pyogrio
+
+      - name: Restore boundary cache
+        uses: actions/cache@v4
+        with:
+          path: .boundary_cache
+          key: austria-boundary-bev-20251001-v1
+
+      - name: Prepare Austria boundary
+        run: |
+          set -o pipefail
+          python -u scripts/prepare_austria_boundary.py \
+            2>&1 | tee boundary_log.txt
+
+      - name: Verify output files
+        run: |
+          test -s docs/data/snow_grid/austria_boundary.gpkg
+          test -s docs/data/snow_grid/austria_boundary.geojson
+          test -s docs/data/snow_grid/boundary_metadata.json
+
+          ls -lh docs/data/snow_grid/
+
+          echo "All boundary files are available."
+
+      - name: Upload boundary results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: austria-boundary-results
+          path: |
+            docs/data/snow_grid/austria_boundary.gpkg
+            docs/data/snow_grid/austria_boundary.geojson
+            docs/data/snow_grid/boundary_metadata.json
+            boundary_log.txt
+          retention-days: 7
+
+      - name: Commit Austria boundary
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/data/snow_grid/austria_boundary.gpkg
+          git add docs/data/snow_grid/austria_boundary.geojson
+          git add docs/data/snow_grid/boundary_metadata.json
+
+          if git diff --cached --quiet; then
+
+            echo "No changes to commit."
+
+          else
+
+            git commit -m "Prepare official Austria boundary for snow maps"
+            git pull --rebase
+            git push
+
+          fi
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          echo '## Austria boundary preparation' >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '- Source: BEV administrative boundaries' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Reference date: 2025-10-01' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Grid projection: EPSG:3416' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Equal-area projection: EPSG:3035' >> "$GITHUB_STEP_SUMMARY"
+          echo '- License: CC BY 4.0' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Processing log' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f boundary_log.txt ]; then
+            tail -n 250 boundary_log.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No processing log available.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

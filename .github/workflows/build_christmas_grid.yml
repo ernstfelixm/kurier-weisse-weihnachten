@@ -1,0 +1,284 @@
+name: Build historical Christmas snow grid
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-christmas-snow-grid
+  cancel-in-progress: false
+
+jobs:
+  build-christmas-grid:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 90
+
+    env:
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install \
+            requests \
+            numpy \
+            xarray \
+            netCDF4
+
+      - name: Verify geographical data
+        run: |
+          test -s docs/data/snow_grid/austria_boundary.gpkg
+          test -s docs/data/snow_grid/boundary_metadata.json
+          test -s docs/data/snow_grid/grid_weights.npz
+          test -s docs/data/snow_grid/grid_weights_metadata.json
+
+          echo "All geographical input files are available."
+
+      - name: Restore historical grid cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .snow_grid_cache/historical
+          key: snowgrid-christmas-1961-2025-v1
+
+      - name: Build historical Christmas grid
+        run: |
+          set -o pipefail
+
+          python -u scripts/build_christmas_grid.py \
+            2>&1 | tee christmas_grid_log.txt
+
+      - name: Save historical grid cache
+        if: always() && !cancelled()
+        uses: actions/cache/save@v4
+        with:
+          path: .snow_grid_cache/historical
+          key: snowgrid-christmas-1961-2025-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Verify output files
+        run: |
+          test -s docs/data/snow_grid/national_area.json
+          test -s docs/data/snow_grid/reference_periods.json
+          test -s docs/data/snow_grid/metadata.json
+          test -s docs/data/snow_grid/christmas_classes.npz
+          test -s docs/data/snow_grid/christmas_snow_depth.npz
+          test -s docs/data/snow_grid/christmas_frequency.npz
+
+          ls -lh docs/data/snow_grid/
+
+          echo "All historical grid files are available."
+
+      - name: Validate historical results
+        run: |
+          python - <<'PY'
+
+          import json
+          from pathlib import Path
+
+          import numpy as np
+
+          root = Path("docs/data/snow_grid")
+
+          national = json.loads(
+              (root / "national_area.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          results = national["results"]
+
+          years = [r["year"] for r in results]
+
+          assert years == list(range(1961, 2026)), \
+              "Historical years are incomplete."
+
+          for result in results:
+
+              percentages = [
+                  result[f"days_{i}_percentage"]
+                  for i in range(4)
+              ]
+
+              assert abs(sum(percentages) - 100) < 0.00001
+
+              assert abs(
+                  sum(percentages[1:])
+                  - result["snowy_percentage"]
+              ) < 0.00001
+
+              assert result["coverage_percentage"] >= 95
+
+          with np.load(
+              root / "christmas_classes.npz",
+              allow_pickle=False
+          ) as data:
+
+              classes = data["classes"]
+
+              assert classes.shape == (65, 329, 584)
+
+              assert np.isin(
+                  classes,
+                  [0, 1, 2, 3, 255]
+              ).all()
+
+              assert np.array_equal(
+                  data["years"],
+                  np.arange(1961, 2026)
+              )
+
+          with np.load(
+              root / "christmas_snow_depth.npz",
+              allow_pickle=False
+          ) as data:
+
+              assert data["snow_depth_m"].shape == (
+                  65, 3, 329, 584
+              )
+
+          with np.load(
+              root / "christmas_frequency.npz",
+              allow_pickle=False
+          ) as data:
+
+              old = data["frequency_1961_1990"]
+              recent = data["frequency_1991_2020"]
+              change = data["change_percentage_points"]
+
+              assert old.shape == (329, 584)
+              assert recent.shape == (329, 584)
+              assert change.shape == (329, 584)
+
+              comparable = (
+                  np.isfinite(old)
+                  & np.isfinite(recent)
+              )
+
+              assert comparable.any()
+
+              assert np.array_equal(
+                  np.isfinite(change),
+                  comparable
+              )
+
+              assert np.allclose(
+                  change[comparable],
+                  recent[comparable] - old[comparable]
+              )
+
+          print("65 historical years verified.")
+          print("Annual area percentages verified.")
+          print("195 daily snow grids verified.")
+          print("Climate frequency grids verified.")
+          print("Historical validation successful.")
+
+          PY
+
+      - name: Check GitHub file sizes
+        run: |
+          python - <<'PY'
+
+          from pathlib import Path
+
+          root = Path("docs/data/snow_grid")
+
+          maximum = 95 * 1024 * 1024
+
+          for path in root.glob("*"):
+
+              if not path.is_file():
+                  continue
+
+              size = path.stat().st_size
+
+              print(
+                  f"{path.name}: "
+                  f"{size / 1024 / 1024:.2f} MiB"
+              )
+
+              if size >= maximum:
+
+                  raise RuntimeError(
+                      f"File too large for safe Git commit: "
+                      f"{path.name}"
+                  )
+
+          print("All file sizes verified.")
+
+          PY
+
+      - name: Upload historical grid results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-christmas-grid
+          path: |
+            docs/data/snow_grid/national_area.json
+            docs/data/snow_grid/reference_periods.json
+            docs/data/snow_grid/metadata.json
+            docs/data/snow_grid/christmas_classes.npz
+            docs/data/snow_grid/christmas_snow_depth.npz
+            docs/data/snow_grid/christmas_frequency.npz
+            christmas_grid_log.txt
+          retention-days: 14
+
+      - name: Commit historical snow grid
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/data/snow_grid/national_area.json
+          git add docs/data/snow_grid/reference_periods.json
+          git add docs/data/snow_grid/metadata.json
+          git add docs/data/snow_grid/christmas_classes.npz
+          git add docs/data/snow_grid/christmas_snow_depth.npz
+          git add docs/data/snow_grid/christmas_frequency.npz
+
+          if git diff --cached --quiet; then
+
+            echo "No changes to commit."
+
+          else
+
+            git commit -m "Build historical Christmas snow grid 1961-2025"
+            git pull --rebase
+            git push
+
+          fi
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          echo '## Historical Christmas snow grid' >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '- Source: GeoSphere Austria SNOWGRID Klima v2.1' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Historical period: 1961–2025' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Christmas days: December 24, 25 and 26' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Snow threshold: 1 cm' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Grid resolution: 1 km' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Area-weighted Austrian territory' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Climate reference periods: 1961–1990 and 1991–2020' >> "$GITHUB_STEP_SUMMARY"
+
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Processing results' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f christmas_grid_log.txt ]; then
+            tail -n 250 christmas_grid_log.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No processing log available.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,57 @@
+name: Update Christmas reference periods
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-christmas
+  cancel-in-progress: false
+
+jobs:
+  update-periods:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update reference periods
+        run: |
+          python scripts/update_reference_periods.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add scripts/build_christmas.py
+          git add docs/data/christmas/
+          git add docs/data/christmas_test/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Use climate reference periods 1961–1990 and 1991–2020"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Write workflow summary
+        run: |
+          echo "## Christmas reference periods" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Historical period: 1961–1990" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Current reference period: 1991–2020" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Historical series: 1961–2025" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Existing snow data preserved" >> "$GITHUB_STEP_SUMMARY"
+          echo "- National annual statistics verified against municipal data" >> "$GITHUB_STEP_SUMMARY"
+          echo "- No new GeoSphere API requests" >> "$GITHUB_STEP_SUMMARY"

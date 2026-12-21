@@ -1,0 +1,29 @@
+{
+  "name": "Österreich",
+  "source": "BEV Verwaltungsgrenzen 1:50.000",
+  "source_url": "https://data.bev.gv.at/download/Verwaltungsgrenzen/shp/20251001/VGD_Oesterreich_gen_50_20251001.zip",
+  "source_date": "2025-10-01",
+  "license": "CC BY 4.0",
+  "attribution": "Bundesamt für Eich- und Vermessungswesen (BEV)",
+  "grid_crs": "EPSG:3416",
+  "area_crs": "EPSG:3035",
+  "geojson_crs": "EPSG:4326",
+  "area_km2": 83926.504003,
+  "source_files": [
+    "VGD_50_generalisiert.shp"
+  ],
+  "source_feature_count": 7850,
+  "boundary_method": "Union of official Austrian cadastral municipality polygons",
+  "bounds_grid_crs": [
+    112464.61983257369,
+    275419.097641255,
+    685385.1139276768,
+    570376.9368760581
+  ],
+  "bounds_wgs84": [
+    9.530748906303772,
+    46.372311876611874,
+    17.160773206270594,
+    49.02052465071854
+  ]
+}

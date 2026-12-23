@@ -496,14 +496,6 @@ Bei der Interpretation der Ergebnisse sind folgende Punkte zu beachten:
 
 Die meteorologischen Ausgangsdaten von GeoSphere Austria und die verwendeten Verwaltungsgrenzendaten des BEV stehen unter der Lizenz [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-Bei einer Weiterverwendung sind die jeweiligen Lizenzbedingungen und Quellenangaben zu beachten.
-
-Empfohlene Quellenangabe für die aufbereiteten Ergebnisse:
-
-> Daten: GeoSphere Austria – SNOWGRID Klima v2.1 (CC BY 4.0); Staatsgrenze: BEV. Auswertung und Grafik: KURIER.
-
-Die Lizenz der Ausgangsdaten ist nicht automatisch mit einer Lizenz für sämtliche Projektbestandteile, den Programmcode, redaktionelle Inhalte oder das KURIER-Design gleichzusetzen.
-
 ## Projekt
 
 **KURIER – Datenjournalismus**
